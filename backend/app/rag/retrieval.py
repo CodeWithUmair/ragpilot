@@ -27,6 +27,10 @@ RELATIVE_SCORE_MARGIN = 0.22
 # on-topic. Below it (and above MIN_RAW_SCORE) the graph tries a query rewrite.
 CONFIDENT_SCORE = 0.35
 SOURCE_MIN_SCORE = 0.5
+# Reciprocal Rank Fusion constant. 60 is the value from the original RRF paper;
+# it only damps how much rank 1 beats rank 2, so it is not worth tuning blind.
+RRF_K = 60
+MAX_TSQUERY_TERMS = 12
 
 
 @dataclass
@@ -52,6 +56,33 @@ def lexical_score(query: str, candidate: str) -> float:
     if not q:
         return 0.0
     return len(q & _tokens(candidate)) / len(q)
+
+
+def tsquery_string(query: str) -> str:
+    """OR-joined alphanumeric terms for `to_tsquery`. Empty string = nothing to search.
+
+    OR, not AND: visitor questions are sentences, and an AND query over a whole
+    sentence matches almost no chunk. ts_rank_cd then orders by how many terms hit.
+    """
+    terms = dict.fromkeys(re.sub(r"[^a-z0-9\s]", " ", query.lower()).split())
+    return " | ".join([t for t in terms if len(t) > 2][:MAX_TSQUERY_TERMS])
+
+
+def rrf_fuse(dense: list[Match], lexical: list[Match], limit: int = RETRIEVAL_POOL) -> list[Match]:
+    """Reciprocal Rank Fusion: score = sum over lists of 1 / (RRF_K + rank).
+
+    Uses ranks only, so cosine and ts_rank (different scales) never need
+    normalising. Each Match keeps its own cosine in score/raw_score: the noise
+    floor and relative gate downstream still work on cosine, not on the RRF value.
+    """
+    fused: dict[str, float] = {}
+    by_id: dict[str, Match] = {}
+    for ranked in (dense, lexical):
+        for rank, m in enumerate(ranked, start=1):
+            fused[m.id] = fused.get(m.id, 0.0) + 1.0 / (RRF_K + rank)
+            by_id.setdefault(m.id, m)
+    order = sorted(fused, key=lambda i: fused[i], reverse=True)
+    return [by_id[i] for i in order[:limit]]
 
 
 def rerank(query: str, matches: list[Match]) -> list[Match]:

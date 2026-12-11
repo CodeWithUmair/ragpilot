@@ -67,11 +67,12 @@ class FakeLeads:
         self.priorities.append(priority)
 
 
-async def run(question, history=(), *, scores=None, leads=None, lead_enabled=False, llm=None):
+async def run(question, history=(), *, scores=None, leads=None, lead_enabled=False, llm=None,
+              store_cls=None, hybrid=False):
     embedder = FakeEmbedder()
     llm = llm or FakeLLM()
     deps = ChatDeps(
-        llm=llm, embedder=embedder, store=FakeStore(embedder, scores or {}), leads=leads,
+        llm=llm, embedder=embedder, store=(store_cls or FakeStore)(embedder, scores or {}), leads=leads, hybrid=hybrid,
         namespace="ns", lead_config={
             "enabled": lead_enabled, "heading": "h", "fields": ["email"], "required": ["email"], "successMessage": "s",
         },
@@ -171,3 +172,31 @@ async def test_priority_is_warm_for_plain_intent_no_handle():
     history = [{"question": "what do you do?", "answer": "We build chatbots."}]
     await run("I'm interested, how much?", history, lead_enabled=True, leads=leads)
     assert leads.priorities[0] == "WARM"
+
+
+class HybridStore(FakeStore):
+    """Dense finds nothing useful; the keyword search finds the pricing chunk."""
+
+    def __init__(self, embedder, scores):
+        super().__init__(embedder, scores)
+        self.text_queries: list[str] = []
+
+    async def search(self, embedding, namespace, top_k):
+        return []
+
+    async def search_text(self, embedding, query, namespace, top_k):
+        self.text_queries.append(query)
+        return [Match(id="kw", type="text", content=PRICING, score=0.5, raw_score=0.5,
+                      source="https://x.test/pricing")]
+
+
+async def test_hybrid_off_never_touches_full_text_search():
+    # FakeStore has no search_text: calling it would raise AttributeError.
+    _, final, *_ = await run("pro plan pricing", scores={"pro plan pricing": 0.8})
+    assert final["sources"]
+
+
+async def test_hybrid_on_uses_keyword_hits_dense_missed():
+    _, final, *_ = await run("pro plan pricing", store_cls=HybridStore, hybrid=True)
+    assert final["sources"][0]["url"] == "https://x.test/pricing"
+    assert final["top_score"] == 0.5

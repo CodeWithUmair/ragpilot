@@ -49,6 +49,10 @@ class VectorStore(Protocol):
 
     async def search(self, embedding: list[float], namespace: str, top_k: int) -> list[Match]: ...
 
+    async def search_text(
+        self, embedding: list[float], query: str, namespace: str, top_k: int
+    ) -> list[Match]: ...
+
     async def delete_namespace(self, namespace: str) -> None: ...
 
     async def count(self, namespace: str) -> int: ...
@@ -89,6 +93,32 @@ _SEARCH = text(
 )
 
 
+# Keyword half of hybrid search. `:tsquery` is built by retrieval.tsquery_string
+# (alphanumeric terms joined with `|`), so it is injection-safe and a long
+# question still matches on ANY of its words. The cosine score is computed for
+# every hit so keyword-only matches still pass the raw-score gates downstream.
+_SEARCH_TEXT = text(
+    """
+    SELECT id, type, "sectionType", "headingPath", source, title, content,
+           1 - (embedding <=> CAST(CAST(:embedding AS text) AS vector)) AS score
+    FROM "KnowledgeVector"
+    WHERE namespace = :namespace AND embedding IS NOT NULL
+      AND "contentTsv" @@ to_tsquery('english', :tsquery)
+    ORDER BY ts_rank_cd("contentTsv", to_tsquery('english', :tsquery)) DESC
+    LIMIT :top_k
+    """
+)
+
+
+def _to_match(row) -> Match:
+    return Match(
+        id=row.id, type=row.type, content=row.content,
+        score=float(row.score), raw_score=float(row.score),
+        section_type=row.sectionType, heading_path=row.headingPath,
+        source=row.source, title=row.title,
+    )
+
+
 class PgVectorStore:
     def __init__(self, session: AsyncSession):
         self.session = session
@@ -119,15 +149,21 @@ class PgVectorStore:
         rows = await self.session.execute(
             _SEARCH, {"embedding": _literal(embedding), "namespace": namespace, "top_k": top_k}
         )
-        return [
-            Match(
-                id=row.id, type=row.type, content=row.content,
-                score=float(row.score), raw_score=float(row.score),
-                section_type=row.sectionType, heading_path=row.headingPath,
-                source=row.source, title=row.title,
-            )
-            for row in rows
-        ]
+        return [_to_match(row) for row in rows]
+
+    async def search_text(
+        self, embedding: list[float], query: str, namespace: str, top_k: int
+    ) -> list[Match]:
+        from app.rag.retrieval import tsquery_string  # retrieval imports Match from here
+
+        tsquery = tsquery_string(query)
+        if not tsquery:
+            return []
+        rows = await self.session.execute(
+            _SEARCH_TEXT,
+            {"embedding": _literal(embedding), "namespace": namespace, "tsquery": tsquery, "top_k": top_k},
+        )
+        return [_to_match(row) for row in rows]
 
     async def delete_namespace(self, namespace: str) -> None:
         await self.session.execute(delete(KnowledgeVector).where(KnowledgeVector.namespace == namespace))

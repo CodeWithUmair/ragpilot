@@ -114,6 +114,7 @@ async def chat(request: Request):
                 business_name=(bot.name or "").strip() or None if bot else None,
                 persona=bot.system_prompt if bot else None,
                 lead_config=lead_config,
+                hybrid=get_settings().hybrid_search,
                 leads=DbLeadStore(db, lead_owner, namespace=namespace, session_id=session_id,
                                   visitor_id=visitor_id, host_page_url=body.hostPageUrl) if lead_owner else None,
             )

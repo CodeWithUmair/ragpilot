@@ -42,8 +42,8 @@ The seam already exists: `backend/app/rag/vector_store.py` (`VectorStore` protoc
    is constructed today (`api/chat.py`, `api/scrape.py`, `api/chatbots.py`).
 3. Add a backfill script that reads `KnowledgeVector` rows (including embeddings) and upserts them.
 4. Extend `tests/integration` with the same isolation + search assertions for the new store.
-Also worth evaluating: hybrid search (pgvector + Postgres full-text `tsvector` with RRF) before
-leaving Postgres — the current lexical boost is a lightweight stand-in.
+Hybrid search (pgvector + Postgres full-text `tsvector` with RRF) is built behind `HYBRID_SEARCH`
+(default off, 2026-12-11); enable only after `evals.run_eval --hybrid` beats the dense baseline.
 
 ## Sales agent initiative (see `docs/AGENT_VISION.md`)
 - [x] Phase 1: lead tiering (COLD/WARM/HOT) — heuristic, no new LLM cost (2026-09-28, D17)

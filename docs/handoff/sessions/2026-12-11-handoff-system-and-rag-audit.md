@@ -41,9 +41,23 @@ knowledge graph vs vector DB, and whether RagPilot has its own re-ranker.
 - The user asked to scan other RAG apps on their laptop. No computer was attached
   to this session (folder list was empty), so that was not done.
 
+## Hybrid search added (same day, second request)
+- Migration `0005_content_tsv`: stored generated `"contentTsv"` column plus GIN index.
+- `PgVectorStore.search_text` (OR-joined tsquery, cosine still computed per hit).
+- `retrieval.rrf_fuse` (RRF, k=60) and `tsquery_string`; `graph.retrieve` fuses dense and
+  keyword hits when `ChatDeps.hybrid` is on. Setting `HYBRID_SEARCH`, default OFF.
+- Eval flag: `python -m evals.run_eval --hybrid`.
+- Tests: 267 pass on a real local Postgres with pgvector (255 without a DB), ruff clean.
+- NOT run: the eval itself. This cloud session has no OpenAI key and cannot reach
+  api.openai.com or www.decryptedlabs.io. No hybrid number exists yet.
+- Known limit: the noise floor `MIN_RAW_SCORE=0.18` still drops keyword hits whose cosine is
+  below it, so hybrid can only add chunks that are at least weakly similar. Judge by the eval.
+- Ready-to-paste prompt for the laptop: `docs/handoff/prompts/laptop-eval-and-rag-audit.md`.
+
 ## Open items
 - [ ] Update `docs/HANDOFF.md` TL;DR and status board for Oct-Nov changes (billing, eval).
 - [ ] Verify Lemon Squeezy webhook and checkout in production (not verified from git alone).
+- [ ] Run baseline vs `--hybrid` eval on the laptop and decide whether to enable `HYBRID_SEARCH`.
 - [ ] Decide on reranking after reading `evals/runs` misses by category.
 - [ ] Attach the laptop folder and audit the other RAG apps if wanted.
 

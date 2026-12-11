@@ -13,7 +13,9 @@ from app.rag.retrieval import (
     gate_by_relative_score,
     lexical_score,
     rerank,
+    rrf_fuse,
     select_context,
+    tsquery_string,
 )
 from app.rag.vector_store import Match
 
@@ -136,3 +138,24 @@ def test_build_sources_uses_title_and_excludes_low_scores():
         [m("a", "c", 0.7, source="https://x.io/a", title="About us"), m("b", "c", 0.5, source="https://x.io/b")]
     )
     assert out == [{"url": "https://x.io/a", "title": "About us", "type": "text", "score": 0.7}]
+
+
+def test_tsquery_string_or_joins_clean_terms():
+    assert tsquery_string("What's the Pro-plan price?!") == "what | the | pro | plan | price"
+    assert tsquery_string("a b") == ""
+    # Nothing but [a-z0-9] can reach to_tsquery: no operator injection.
+    assert tsquery_string("x'); DROP TABLE y; -- & | !") == "drop | table"
+    assert len(tsquery_string(" ".join(f"term{i}" for i in range(40))).split(" | ")) == 12
+
+
+def test_rrf_fuse_rewards_agreement_and_keeps_cosine():
+    def m(i, cos):
+        return Match(id=i, type="text", content=i, score=cos, raw_score=cos)
+
+    dense = [m("a", 0.6), m("b", 0.5), m("c", 0.4)]
+    lexical = [m("c", 0.4), m("d", 0.2), m("b", 0.5)]
+    fused = rrf_fuse(dense, lexical)
+    assert [x.id for x in fused] == ["c", "b", "a", "d"]  # c: ranks 3+1, b: 2+3, a: 1 only
+    assert next(x for x in fused if x.id == "d").raw_score == 0.2  # cosine untouched
+    assert [x.id for x in rrf_fuse(dense, lexical, limit=2)] == ["c", "b"]
+    assert rrf_fuse([], []) == []

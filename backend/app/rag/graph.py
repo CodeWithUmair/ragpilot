@@ -70,6 +70,8 @@ class ChatDeps:
     business_name: str | None = None
     persona: str | None = None
     lead_config: dict[str, Any] = field(default_factory=lambda: {"enabled": False})
+    # Off by default: only flipped on once the eval shows it beats dense-only.
+    hybrid: bool = False
 
 
 class ChatState(TypedDict):
@@ -118,6 +120,13 @@ async def retrieve(state: ChatState, config: RunnableConfig) -> dict:
     query = state.get("search_query") or state["question"]
     [embedding] = await deps.embedder.embed([query])
     raw = await deps.store.search(embedding, deps.namespace, retrieval.RETRIEVAL_POOL)
+    if deps.hybrid:
+        # Keyword hits catch exact terms (product names, prices, "SOC 2") that
+        # embeddings blur. Search the visitor's own words plus the rewrite.
+        lexical = await deps.store.search_text(
+            embedding, f"{state['question']} {query}", deps.namespace, retrieval.RETRIEVAL_POOL
+        )
+        raw = retrieval.rrf_fuse(raw, lexical)
     # Rank against the ORIGINAL wording too: the lexical boost should reward the
     # visitor's own keywords, not only the rewrite's.
     matches = retrieval.select_context(f"{state['question']} {query}", raw)

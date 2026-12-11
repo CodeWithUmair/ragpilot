@@ -62,6 +62,8 @@ class Settings(BaseSettings):
     # this size via the `dimensions` request parameter.
     openai_embed_dimensions: int = 1024
     openai_chat_model: str = "gpt-4o-mini"
+    # Hybrid retrieval (pgvector + full-text, fused with RRF). Needs migration 0005.
+    hybrid_search: bool = False
 
     # ─── Email (first configured transport wins: Resend → Gmail → SMTP → log) ─
     resend_api_key: str | None = None

@@ -270,3 +270,25 @@ async def test_cors_public_vs_strict(client):
     ours = await client.options("/api/chatbots", headers={**evil, "Origin": "https://rag.umairamir.com"})
     assert ours.headers["access-control-allow-origin"] == "https://rag.umairamir.com"
     assert "set-auth-token" in ours.headers["access-control-expose-headers"]
+
+
+async def test_search_text_finds_keyword_hits_and_respects_namespace(client):
+    ns, other = f"kw-{uuid.uuid4().hex[:8]}", f"kw-{uuid.uuid4().hex[:8]}"
+    async with SessionLocal() as db:
+        store = PgVectorStore(db)
+        await store.upsert([
+            VectorRecord(namespace=ns, type="text", content="The Zephyrix plan costs $29 per month.",
+                         embedding=unit_vector(1), source="https://a.test/pricing"),
+            VectorRecord(namespace=ns, type="text", content="Our office is in Karachi.",
+                         embedding=unit_vector(2), source="https://a.test/about"),
+            VectorRecord(namespace=other, type="text", content="Zephyrix belongs to another tenant.",
+                         embedding=unit_vector(1), source="https://b.test/x"),
+        ])
+        # Query embedding is far from every chunk: only the keyword half can find it.
+        hits = await store.search_text(unit_vector(9), "what does zephyrix cost?", ns, 10)
+        assert [h.source for h in hits] == ["https://a.test/pricing"]
+        assert -1.0 <= hits[0].raw_score <= 1.0  # cosine is still computed for the gates
+        assert await store.search_text(unit_vector(9), "a b", ns, 10) == []  # no usable terms
+        await store.delete_namespace(ns)
+        await store.delete_namespace(other)
+        await db.commit()

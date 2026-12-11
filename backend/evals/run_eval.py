@@ -2,6 +2,7 @@
 
     uv run python -m evals.run_eval --ingest      # crawl + index the site first (once)
     uv run python -m evals.run_eval               # re-run against the indexed namespace
+    uv run python -m evals.run_eval --hybrid      # same, with dense + full-text fused by RRF
 
 Measures, per run (saved to evals/runs/<utc>.json):
   * accuracy     LLM judge vs. hand-written expected answers (correct=1, partial=0.5)
@@ -207,7 +208,8 @@ async def run_eval(args: argparse.Namespace, data: dict) -> dict:
         if not await store.count(NAMESPACE):
             raise SystemExit(f"namespace {NAMESPACE} is empty: run with --ingest first")
         deps = ChatDeps(llm=OpenAIChatModel(bot_client), embedder=OpenAIEmbedder(bot_client), store=store,
-                        namespace=NAMESPACE, business_name=data["business_name"])
+                        namespace=NAMESPACE, business_name=data["business_name"],
+                        hybrid=args.hybrid)
         for item in data["items"]:  # sequential on purpose: latency numbers stay honest
             out = await ask(deps, item)
             context = out.pop("context")
@@ -222,7 +224,8 @@ async def run_eval(args: argparse.Namespace, data: dict) -> dict:
     return {
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "config": {"chat_model": s.openai_chat_model, "embed_model": s.openai_embed_model,
-                   "judge_model": args.judge_model, "namespace": NAMESPACE, "dataset": Path(args.dataset).name,
+                   "judge_model": args.judge_model, "hybrid": args.hybrid,
+                   "namespace": NAMESPACE, "dataset": Path(args.dataset).name,
                    "retrieval": {k: getattr(retrieval, k) for k in (
                        "RETRIEVAL_POOL", "CONTEXT_CHUNKS", "MIN_RAW_SCORE", "RELATIVE_SCORE_MARGIN",
                        "CONFIDENT_SCORE", "SOURCE_MIN_SCORE")}},
@@ -236,6 +239,8 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default=str(HERE / "decryptedlabs.json"))
     ap.add_argument("--ingest", action="store_true", help="crawl + re-index the site first")
+    ap.add_argument("--hybrid", action="store_true",
+                    help="dense + full-text search fused with RRF (needs `alembic upgrade head`)")
     ap.add_argument("--judge-model", default=os.getenv("EVAL_JUDGE_MODEL", "gpt-4.1"))
     args = ap.parse_args()
     data = json.loads(Path(args.dataset).read_text(encoding="utf-8"))
