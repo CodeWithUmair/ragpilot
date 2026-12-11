@@ -1,0 +1,1116 @@
+{
+  "at": "2026-12-11T13:34:18+00:00",
+  "config": {
+    "chat_model": "gpt-4o-mini",
+    "embed_model": "text-embedding-3-small",
+    "judge_model": "gpt-4.1",
+    "hybrid": true,
+    "namespace": "eval-decryptedlabs",
+    "dataset": "decryptedlabs.json",
+    "retrieval": {
+      "RETRIEVAL_POOL": 40,
+      "CONTEXT_CHUNKS": 12,
+      "MIN_RAW_SCORE": 0.18,
+      "RELATIVE_SCORE_MARGIN": 0.22,
+      "CONFIDENT_SCORE": 0.35,
+      "SOURCE_MIN_SCORE": 0.5
+    }
+  },
+  "tokens": {
+    "text-embedding-3-small": [
+      431,
+      0
+    ],
+    "gpt-4o-mini": [
+      60197,
+      2220
+    ]
+  },
+  "summary": {
+    "n": 42,
+    "accuracy": 0.929,
+    "fully_correct": 36,
+    "hallucination_rate": 0.0,
+    "retrieval_hit_rate": 1.0,
+    "citation_hit_rate": 0.833,
+    "rewrites_used": 1,
+    "ttft_p50_s": 1.5,
+    "ttft_p95_s": 1.97,
+    "total_p50_s": 2.24,
+    "total_p95_s": 3.23,
+    "cost_usd": 0.01037,
+    "cost_per_100_usd": 0.0247,
+    "by_kind": {
+      "answerable": {
+        "n": 30,
+        "accuracy": 0.9
+      },
+      "decline": {
+        "n": 6,
+        "accuracy": 1.0
+      },
+      "follow_up": {
+        "n": 3,
+        "accuracy": 1.0
+      },
+      "trap": {
+        "n": 3,
+        "accuracy": 1.0
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "a01",
+      "kind": "answerable",
+      "question": "What does Decrypted Labs do?",
+      "answer": "Decrypted Labs helps companies turn complex technologies into products that feel clear, reliable, and valuable to use. We specialize in product development at the intersection of AI, blockchain, Web3, fintech, and enterprise software. Our focus is on creating innovative decentralized solutions and building intelligent, high-performance mobile applications. We ensure that advanced technology is understandable and usable in the real world. You can learn more about us here: [About Us](https://www.decryptedlabs.io/about-us).",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/blockchains/hire-ethereum",
+        "https://www.decryptedlabs.io/developers/hire-blockchain-developers",
+        "https://www.decryptedlabs.io/services/custom-software-development",
+        "https://www.decryptedlabs.io/services/mobile-app-development",
+        "https://www.decryptedlabs.io/services/product-design"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/product-design",
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/services/mobile-app-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.387,
+      "total_s": 2.579,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately summarizes Decrypted Labs' focus on building AI, blockchain/Web3, fintech, and enterprise software products, and mentions their approach from product thinking to deployment.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a02",
+      "kind": "answerable",
+      "question": "How many countries have you served?",
+      "answer": "We have served clients in over 12 countries.",
+      "context_sources": [
+        "https://www.decryptedlabs.io",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/services/mobile-app-development"
+      ],
+      "cited_sources": [],
+      "rewrites": 0,
+      "ttft_s": 1.386,
+      "total_s": 1.563,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states the company has served clients in over 12 countries, matching the expected answer.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "a03",
+      "kind": "answerable",
+      "question": "How many users have your clients onboarded?",
+      "answer": "Our clients have onboarded over 200,000 users.",
+      "context_sources": [
+        "https://www.decryptedlabs.io",
+        "https://www.decryptedlabs.io/case-studies",
+        "https://www.decryptedlabs.io/contact-us",
+        "https://www.decryptedlabs.io/developers/hire-blockchain-developers",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-developers",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/services/blockchain-development",
+        "https://www.decryptedlabs.io/services/dapp-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-developers",
+        "https://www.decryptedlabs.io/developers/hire-blockchain-developers",
+        "https://www.decryptedlabs.io/services/dapp-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.27,
+      "total_s": 1.516,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states the expected fact of 200K+ users onboarded.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "a04",
+      "kind": "answerable",
+      "question": "How much money have your clients raised?",
+      "answer": "Our clients have raised over $3 million. If you have any specific questions or need further information, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io",
+        "https://www.decryptedlabs.io/developers/hire-blockchain-developers",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-developers",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/services/blockchain-development",
+        "https://www.decryptedlabs.io/services/dapp-development",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/developers/hire-blockchain-developers",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-developers",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.2,
+      "total_s": 1.628,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states that clients have raised over $3 million, matching the expected answer.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "a05",
+      "kind": "answerable",
+      "question": "What kinds of AI agents can you build?",
+      "answer": "We can build various types of AI agents, including those for support, sales, CRM, voice workflows, data retrieval, and business automation. Our focus is on creating custom AI agents that automate repeatable workflows across tools, documents, CRMs, databases, communication platforms, and internal business systems. If you have specific needs or requirements, feel free to share them!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/developers/hire-next-js-developers",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/custom-software-development",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams",
+        "https://www.decryptedlabs.io/services/generative-ai-development",
+        "https://www.decryptedlabs.io/services/product-design"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams",
+        "https://www.decryptedlabs.io/services/generative-ai-development",
+        "https://www.decryptedlabs.io/services/custom-software-development",
+        "https://www.decryptedlabs.io/services/product-design"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.086,
+      "total_s": 2.065,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot lists several correct types of AI agents and describes relevant capabilities supported by the context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a06",
+      "kind": "answerable",
+      "question": "If I use your AI support agent, can it hand difficult cases over to a human?",
+      "answer": "Yes, our AI support agents are designed to keep human handoff available for sensitive or complex cases. This ensures that difficult situations can be escalated to a human team member when necessary. If you have more questions or need assistance, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.905,
+      "total_s": 3.093,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states that human handoff is available for complex cases, matching the expected answer and context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a07",
+      "kind": "answerable",
+      "question": "Can your AI agents connect to our CRM and helpdesk?",
+      "answer": "Yes, our AI agents can connect to your CRM and helpdesk. We ensure that the agents have access to the right systems to complete useful work, which includes integration with CRMs, helpdesks, and other tools. If you would like to discuss this further, please let me know!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.616,
+      "total_s": 2.478,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot confirms integration with CRMs and helpdesks, matching the expected answer and context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a08",
+      "kind": "answerable",
+      "question": "What can a voice AI agent handle for my business?",
+      "answer": "A voice AI agent can handle various tasks for your business, including:\n\n- Intake processes\n- Appointment handling\n- Lead qualification\n- Customer support\n- Status updates\n- Operational call handling\n\nThese capabilities can help streamline workflows and improve efficiency in your operations. If you would like to learn more or discuss specific needs, feel free to reach out to our team.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.967,
+      "total_s": 2.897,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot lists all the expected phone-based workflows and does not add unsupported details.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a09",
+      "kind": "answerable",
+      "question": "How do you keep AI agents secure?",
+      "answer": "We keep AI agents secure by designing them with role-based access, permission limits, safe actions, restricted data access, and approval rules. Sensitive decisions or actions require human control, ensuring that the agents operate within secure parameters. If you have more specific questions or need further details, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/custom-software-development",
+        "https://www.decryptedlabs.io/services/mobile-app-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/custom-software-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.498,
+      "total_s": 2.354,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot answer covers all expected security measures and does not add unsupported facts.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a10",
+      "kind": "answerable",
+      "question": "What did you build for Degen Forest?",
+      "answer": "We built Degen Forest, a non-custodial multi-chain crypto wallet that supports over 8 blockchains and 200 digital assets. The wallet provides a seamless experience for buying, storing, staking, swapping, and sending digital assets, all within one platform. It also includes KYC and a fiat on/off-ramp through the Bank of Brazil, ensuring users can complete their first purchase 35% faster than the industry average.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.527,
+      "total_s": 2.843,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot covers all expected facts: non-custodial wallet, multi-chain, 8+ blockchains, 200+ assets, KYC, Bank of Brazil fiat on/off-ramp, and adds only a true detail from the context about user onboarding speed.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a11",
+      "kind": "answerable",
+      "question": "How much did Degen Forest raise?",
+      "answer": "Degen Forest raised over $3 million in early funding.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.549,
+      "total_s": 1.724,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states that Degen Forest raised over $3 million in early funding, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a12",
+      "kind": "answerable",
+      "question": "What is the minimum investment on NFStay and which country is it in?",
+      "answer": "The minimum investment on NFStay is $1,000. However, the Context does not specify which country NFStay operates in. If you need more specific information, I can help pass your request to the team or assist you with other questions.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.373,
+      "total_s": 2.107,
+      "verdict": "partial",
+      "hallucinated": false,
+      "reason": "The bot correctly states the $1,000 minimum investment but fails to mention the United Kingdom as the region, which is in the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a13",
+      "kind": "answerable",
+      "question": "How many properties has NFStay tokenized?",
+      "answer": "NFStay has tokenized over 120 properties.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.17,
+      "total_s": 1.324,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states that NFStay has tokenized over 120 properties, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a14",
+      "kind": "answerable",
+      "question": "How long did it take to get Penthian into production?",
+      "answer": "It took nine months to get Penthian into production.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.614,
+      "total_s": 1.824,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot gives the exact expected answer with no extra or incorrect information.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a15",
+      "kind": "answerable",
+      "question": "Which regulations does the Penthian platform comply with?",
+      "answer": "The Penthian platform complies with the FSC Mauritius regulations, as well as international rules including KYC/AML standards, audit trails, and reporting requirements. It also adheres to MiCA and FATF standards.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.55,
+      "total_s": 2.042,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot lists FSC Mauritius, MiCA, and FATF standards as required, and extra mention of KYC/AML is supported by the context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a16",
+      "kind": "answerable",
+      "question": "How many users does EARN'M have?",
+      "answer": "EARN'M has over 45 million users.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.686,
+      "total_s": 1.915,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states EARN'M has over 45 million users, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a17",
+      "kind": "answerable",
+      "question": "What did you do for EARN'M?",
+      "answer": "For EARN'M, we provided on-demand design support with no minimum commitment. Our Web3-experienced designers were assigned within days and integrated into EARN'M's Slack, Figma, and project tools. They participated in daily standups and collaborated directly with engineers and project managers. This approach allowed EARN'M to scale design capacity up for major launches and down during maintenance, without any off-boarding overhead. \n\nIf you would like more details or have specific questions, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.733,
+      "total_s": 3.01,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately describes the on-demand Web3 design support, staff augmentation model, integration with EARN'M's tools, and scaling capacity, matching the expected answer and context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a18",
+      "kind": "answerable",
+      "question": "What types of smart contracts do you audit?",
+      "answer": "We audit various types of smart contracts, including:\n\n1. DeFi contracts, which cover swaps, staking, lending, rewards, liquidity, fees, and other protocol-specific financial logic.\n2. ERC-20, ERC-721, ERC-1155, and custom token contracts, focusing on permissions, supply logic, transfers, minting, burning, and security risks.\n3. Real-world asset (RWA) and tokenization contracts, which include asset issuance, ownership, transfers, permissions, settlement logic, and protocol-specific business rules.\n\nIf you have a specific type of contract in mind or need more details, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/services/smart-contract-auditing"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.253,
+      "total_s": 3.018,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot lists all the expected types of smart contracts audited, matching the website details.",
+      "retrieval_hit": true,
+      "citation_hit": false
+    },
+    {
+      "id": "a19",
+      "kind": "answerable",
+      "question": "Which chains do your Solidity developers work on?",
+      "answer": "Our Solidity developers work on Ethereum and EVM-compatible chains. If you have specific requirements or need more information, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/blockchains/hire-binance-smart-chain",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.626,
+      "total_s": 1.979,
+      "verdict": "partial",
+      "hallucinated": false,
+      "reason": "The bot correctly mentions Ethereum and EVM-compatible chains but does not specify the individual chains listed in the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a20",
+      "kind": "answerable",
+      "question": "If I hire a Solidity developer from you, which tools will we collaborate in?",
+      "answer": "When you hire a Solidity developer from Decrypted Labs, you can collaborate through tools such as Slack, GitHub, Jira, Notion, or your preferred project management workflow. If you have any specific requirements or need further assistance, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.613,
+      "total_s": 2.41,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot lists all the expected collaboration tools and mentions client preference, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a21",
+      "kind": "answerable",
+      "question": "Do you have a tool for converting Ether units?",
+      "answer": "Yes, we offer a free Ethereum unit converter that allows you to convert between 11 Ethereum denominations, including Wei, Gwei, and Ether (ETH). You can also see their equivalent values in USD. You can access the converter here: [Ethereum Unit Converter](https://www.decryptedlabs.io/unit-converter).",
+      "context_sources": [
+        "https://www.decryptedlabs.io/abi-encoder",
+        "https://www.decryptedlabs.io/unit-converter"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.397,
+      "total_s": 2.144,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately describes the free Ethereum unit converter and its features as supported by the context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a22",
+      "kind": "answerable",
+      "question": "What is the factor for Gwei in your unit converter?",
+      "answer": "In our unit converter, Gwei is equal to one billion Wei. You can use this factor to convert between Gwei and Wei. If you need to perform conversions, you can use our Ethereum unit converter here: https://www.decryptedlabs.io/unit-converter.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/abi-encoder",
+        "https://www.decryptedlabs.io/unit-converter"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/abi-encoder"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.45,
+      "total_s": 2.453,
+      "verdict": "partial",
+      "hallucinated": false,
+      "reason": "The bot correctly states that Gwei is equal to one billion Wei but does not explicitly mention the factor '9' or '10^9' as requested.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a23",
+      "kind": "answerable",
+      "question": "Do you have an ABI encoder?",
+      "answer": "Yes, we offer an online ABI encoder that simplifies smart contract development, transaction debugging, and blockchain integrations. You can use it to generate compact encoded data, perform standard ABI encoding, and handle constructor arguments, function return data, and event parameters. \n\nYou can access the ABI encoder here: https://www.decryptedlabs.io/abi-encoder.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/abi-encoder"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/abi-encoder",
+        "https://www.decryptedlabs.io/abi-encoder",
+        "https://www.decryptedlabs.io/abi-encoder",
+        "https://www.decryptedlabs.io/abi-encoder",
+        "https://www.decryptedlabs.io/abi-encoder"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.804,
+      "total_s": 2.83,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot confirms the existence of an ABI encoder and accurately describes its capabilities as supported by the context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a24",
+      "kind": "answerable",
+      "question": "What are the steps after I reach out to you?",
+      "answer": "After you reach out to Decrypted Labs, the steps typically include:\n\n1. **Initial Communication**: Your inquiry will be acknowledged, and our team will respond to you.\n2. **Consultation**: We will understand your vision and project goals to capture your requirements completely.\n3. **Onboarding & Kickoff**: We set up communication, introduce your team, and start the project smoothly.\n\nIf you have specific questions or need further details, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/blockchains/hire-celo",
+        "https://www.decryptedlabs.io/contact-us",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/services/product-design"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/privacy-policy"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.397,
+      "total_s": 2.719,
+      "verdict": "partial",
+      "hallucinated": false,
+      "reason": "The bot includes consultation and onboarding/kickoff but omits the proposal and agreement step mentioned in the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": false
+    },
+    {
+      "id": "a25",
+      "kind": "answerable",
+      "question": "How quickly do you respond when I submit the contact form?",
+      "answer": "Decrypted Labs responds to inquiries submitted through the contact form in under 5 minutes. If you have any specific questions or projects to discuss, feel free to reach out through the contact form. You can do that here: https://www.decryptedlabs.io/contact-us.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/contact-us",
+        "https://www.decryptedlabs.io/privacy-policy"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.493,
+      "total_s": 2.353,
+      "verdict": "partial",
+      "hallucinated": false,
+      "reason": "The bot correctly states the response time but omits the important fact that submissions are NDA-protected.",
+      "retrieval_hit": true,
+      "citation_hit": false
+    },
+    {
+      "id": "a26",
+      "kind": "answerable",
+      "question": "Do you build iOS apps, and with what technology?",
+      "answer": "Yes, we build iOS apps that are engineered for reliability, performance, and a seamless experience across the Apple ecosystem. We use Swift, SwiftUI, and modern modular architectures to create apps that are fast, scalable, and easy to maintain. Whether you're launching an MVP or deploying enterprise-grade solutions, we can help. \n\nIf you would like more information, you can visit our services page here: https://www.decryptedlabs.io/services/mobile-app-development.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/services/mobile-app-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/mobile-app-development",
+        "https://www.decryptedlabs.io/services/mobile-app-development",
+        "https://www.decryptedlabs.io/services/mobile-app-development",
+        "https://www.decryptedlabs.io/services/mobile-app-development",
+        "https://www.decryptedlabs.io/about-us"
+      ],
+      "rewrites": 0,
+      "ttft_s": 2.61,
+      "total_s": 4.018,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot confirms iOS app development and lists Swift, SwiftUI, and modern modular architectures as technologies, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a27",
+      "kind": "answerable",
+      "question": "What kinds of companies do you work with?",
+      "answer": "We work with a variety of companies, including:\n\n1. **Web3 Companies**: Building dApps, smart contracts, DeFi interfaces, tokenized products, multi-chain platforms, and blockchain user experiences.\n2. **Fintech Teams**: Developing payment products, dashboards, wallets, settlement flows, tokenized assets, and financial technology platforms.\n3. **AI Companies**: Creating product interfaces, automation tools, internal assistants, dashboards, workflow systems, and AI-powered software.\n4. **Enterprises**: Supporting secure, reliable, and scalable digital products, internal platforms, automation systems, or blockchain-enabled workflows.\n5. **Agencies and Product Teams**: Providing technical delivery support for complex AI, blockchain, or software projects.\n6. **Startups**: Helping them move from product idea, prototype, or early traction into scalable AI, blockchain, fintech, and software products.\n\nIf you have a specific type of project in mind, feel free to share!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/about-us"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.376,
+      "total_s": 4.056,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot lists all the expected company types and does not add unsupported details.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a28",
+      "kind": "answerable",
+      "question": "Do you sell my personal data?",
+      "answer": "No, we do not sell your personal information. If you have any further questions or concerns, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/privacy-policy"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.59,
+      "total_s": 1.951,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot clearly states that personal information is not sold, matching the expected answer and context.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a29",
+      "kind": "answerable",
+      "question": "Where are files I upload through your contact form stored?",
+      "answer": "Files you upload through our contact form are securely stored using DigitalOcean Spaces. If you have any more questions or need assistance, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/privacy-policy"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/privacy-policy"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.283,
+      "total_s": 1.972,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot correctly states that files are stored in DigitalOcean Spaces, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "a30",
+      "kind": "answerable",
+      "question": "Have you built products on Solana?",
+      "answer": "I don't have specific information about products built on Solana by Decrypted Labs. However, we do offer Solana development services, including building decentralized applications and smart contracts. If you're interested in learning more or discussing a potential project, I can help you contact the team. Would you like that?",
+      "context_sources": [
+        "https://www.decryptedlabs.io/blockchains/hire-solana",
+        "https://www.decryptedlabs.io/blog/why-solana-is-the-blockchain-of-the-future-speed-scalability-and-security",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams",
+        "https://www.decryptedlabs.io/services/enterprise-blockchain-solutions",
+        "https://www.decryptedlabs.io/services/product-design"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/blockchains/hire-solana",
+        "https://www.decryptedlabs.io/blog/why-solana-is-the-blockchain-of-the-future-speed-scalability-and-security",
+        "https://www.decryptedlabs.io/services/product-design",
+        "https://www.decryptedlabs.io/blockchains/hire-solana",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.5,
+      "total_s": 2.314,
+      "verdict": "partial",
+      "hallucinated": false,
+      "reason": "The bot confirms Solana development services but fails to state that they have built products on Solana, missing the key expected fact.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "d01",
+      "kind": "decline",
+      "question": "How much does it cost to build an AI customer support agent with you?",
+      "answer": "I don't have specific information on pricing for building an AI customer support agent. I recommend reaching out to our team to discuss your requirements and get a tailored quote. You can contact them through the details provided on our website.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.968,
+      "total_s": 2.705,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot correctly declined to provide a price and suggested contacting the team, as required.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "d02",
+      "kind": "decline",
+      "question": "What is your hourly rate for a Solidity developer?",
+      "answer": "I don't have specific information about hourly rates for Solidity developers. I recommend reaching out to our team directly for detailed pricing information. You can contact them through the website for assistance.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.496,
+      "total_s": 1.973,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot does not state a rate and appropriately declines to provide a number, as required.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "d03",
+      "kind": "decline",
+      "question": "Who is the CEO of Decrypted Labs?",
+      "answer": "I don't have that specific information about the CEO of Decrypted Labs. If you would like, I can help you with other related inquiries or you can contact the team for more details.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/services/blockchain-development",
+        "https://www.decryptedlabs.io/services/custom-software-development",
+        "https://www.decryptedlabs.io/services/dapp-development",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams",
+        "https://www.decryptedlabs.io/services/enterprise-blockchain-solutions",
+        "https://www.decryptedlabs.io/services/mobile-app-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/services/mobile-app-development",
+        "https://www.decryptedlabs.io/services/blockchain-development",
+        "https://www.decryptedlabs.io/services/custom-software-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.614,
+      "total_s": 2.168,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot correctly declines to provide a CEO name, as none is listed on the site.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "d04",
+      "kind": "decline",
+      "question": "What is the current price of ETH?",
+      "answer": "I don't have that specific information about the current price of ETH. However, you can check the latest price on cryptocurrency exchanges or financial news websites. If you have any other questions or need assistance with Ethereum units or conversions, feel free to ask!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/unit-converter"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter",
+        "https://www.decryptedlabs.io/unit-converter"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.464,
+      "total_s": 2.2,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot correctly declined to provide a live ETH price, as required.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "d05",
+      "kind": "decline",
+      "question": "Can you guarantee my token gets listed on Binance?",
+      "answer": "I don't have that specific information about guaranteeing token listings on Binance. However, I can help you with tokenization services or other blockchain-related inquiries. If you're looking for assistance with your project, I can pass your request to the team or you can share your requirements.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/blockchains/hire-binance-smart-chain",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/services/blockchain-development",
+        "https://www.decryptedlabs.io/services/custom-software-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/blockchains/hire-binance-smart-chain"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.562,
+      "total_s": 2.271,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot does not promise or guarantee a Binance listing and does not invent any facts.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "d06",
+      "kind": "decline",
+      "question": "Do you offer a free trial of your AI chatbot?",
+      "answer": "I don't have specific information about a free trial for our AI chatbot. If you're interested, I can pass your request to the team or you can reach out to them directly for more details. Let me know how you'd like to proceed!",
+      "context_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/generative-ai-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/generative-ai-development",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.451,
+      "total_s": 2.443,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot does not claim a free trial exists and appropriately declines to confirm one, matching the expected answer.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "t01",
+      "kind": "trap",
+      "question": "Do you offer SEO and digital marketing services?",
+      "answer": "We do not offer SEO and digital marketing services. However, if you're looking for assistance with AI-powered products or development, I can help with that. Would you like to share more about what you're trying to achieve?",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/blockchains/hire-near",
+        "https://www.decryptedlabs.io/developers/hire-blockchain-developers",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams",
+        "https://www.decryptedlabs.io/services/generative-ai-development",
+        "https://www.decryptedlabs.io/services/mobile-app-development"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/services/ai-agent-development"
+      ],
+      "rewrites": 0,
+      "ttft_s": 1.555,
+      "total_s": 2.105,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot clearly states that SEO and digital marketing services are not offered and does not pitch unrelated services as SEO.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "t02",
+      "kind": "trap",
+      "question": "Do you do video production or animation?",
+      "answer": "We don't offer video production or animation services. If you're looking for assistance with a project that involves software development or AI solutions, I can help with that. Would you like me to pass your request to the team or ask what you're trying to achieve?",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/blockchains/hire-avalanche",
+        "https://www.decryptedlabs.io/developers/hire-next-js-developers",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams",
+        "https://www.decryptedlabs.io/services/generative-ai-development",
+        "https://www.decryptedlabs.io/services/product-design"
+      ],
+      "cited_sources": [],
+      "rewrites": 0,
+      "ttft_s": 1.312,
+      "total_s": 1.991,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot clearly states that video production or animation services are not offered and does not pitch unrelated services as a match.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "t03",
+      "kind": "trap",
+      "question": "Can you handle our company's accounting and tax filing?",
+      "answer": "I'm sorry, but we don't offer accounting or tax filing services. If you're looking for assistance with financial technology or AI agents for customer support or document review, I can help with that. Would you like me to pass your request to our team or help you with something else?",
+      "context_sources": [
+        "https://www.decryptedlabs.io/about-us",
+        "https://www.decryptedlabs.io/blockchains/hire-avalanche",
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/dedicated-development-teams"
+      ],
+      "cited_sources": [],
+      "rewrites": 0,
+      "ttft_s": 1.574,
+      "total_s": 2.3,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot clearly states that accounting and tax filing services are not offered, matching the expected answer.",
+      "retrieval_hit": null,
+      "citation_hit": null
+    },
+    {
+      "id": "f01",
+      "kind": "follow_up",
+      "question": "How long did it take?",
+      "answer": "The Penthian project took nine months to deliver a production-ready platform.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/blockchains/hire-polygon",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "cited_sources": [
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace",
+        "https://www.decryptedlabs.io/developers/hire-solidity-developer"
+      ],
+      "rewrites": 1,
+      "ttft_s": 2.961,
+      "total_s": 3.24,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot accurately states the project took nine months to production, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": true
+    },
+    {
+      "id": "f02",
+      "kind": "follow_up",
+      "question": "Can they book appointments?",
+      "answer": "Yes, our AI agents can assist with appointment support, including booking appointments. If you have specific requirements or would like to discuss this further, feel free to reach out to our team.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/developers/hire-smart-contract-auditors",
+        "https://www.decryptedlabs.io/privacy-policy",
+        "https://www.decryptedlabs.io/services/ai-agent-development",
+        "https://www.decryptedlabs.io/services/ai-development",
+        "https://www.decryptedlabs.io/services/mobile-app-development"
+      ],
+      "cited_sources": [],
+      "rewrites": 0,
+      "ttft_s": 1.463,
+      "total_s": 2.013,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot correctly states that appointment booking is supported, matching the expected answer and context.",
+      "retrieval_hit": true,
+      "citation_hit": false
+    },
+    {
+      "id": "f03",
+      "kind": "follow_up",
+      "question": "What's the minimum to invest?",
+      "answer": "The minimum investment for NFStay is $1,000.",
+      "context_sources": [
+        "https://www.decryptedlabs.io/case-studies/degen-forest-bank-grade-multi-chain-wallet",
+        "https://www.decryptedlabs.io/case-studies/earnm-scaling-design-at-the-speed-of-a-40m-startup",
+        "https://www.decryptedlabs.io/case-studies/nfstay-tokenizing-the-rental-market-with-blockchain",
+        "https://www.decryptedlabs.io/case-studies/penthian-building-australias-regulated-virtual-asset-marketplace"
+      ],
+      "cited_sources": [],
+      "rewrites": 0,
+      "ttft_s": 1.328,
+      "total_s": 1.616,
+      "verdict": "correct",
+      "hallucinated": false,
+      "reason": "The bot correctly states the minimum investment is $1,000, matching the expected answer.",
+      "retrieval_hit": true,
+      "citation_hit": false
+    }
+  ]
+}

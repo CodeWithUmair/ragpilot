@@ -26,12 +26,13 @@ folder is the history and the live work queue.
 | T3 | Deployment and infra (Vercel, droplet, Neon, DNS, OAuth) | Live | demo chatbot token on landing page; move off shared droplet when traffic justifies | 2026-09-29 |
 | T4 | Plans, limits and billing (Free/Pro, Lemon Squeezy) | Live, partly verified | monthly message-usage reset job | 2026-10-02 |
 | T5 | Security and supply chain (malware history, SSRF, rate limits) | Open watch item | keep checking for forged commits | 2026-11-16 |
-| T6 | Retrieval quality and evals | Baseline measured | run `--hybrid` eval on laptop (prompt in `prompts/`), then decide; real reranker only if eval says retrieval is the bottleneck | 2026-12-11 |
+| T6 | Retrieval quality and evals | Hybrid measured: gain inside noise, `HYBRID_SEARCH` stays off | add exact-term eval questions, check whether the partial answers had the right chunk; real reranker only if eval says retrieval is the bottleneck | 2026-12-11 |
 
 ## Session index (newest first)
 
 | Date | Track | File | One line |
 |---|---|---|---|
+| 2026-12-11 | T6 | [sessions/2026-12-11-laptop-rag-audit.md](sessions/2026-12-11-laptop-rag-audit.md) | Hybrid eval run (inside noise, stays off); audited two other RAG apps |
 | 2026-12-11 | T6 | [sessions/2026-12-11-handoff-system-and-rag-audit.md](sessions/2026-12-11-handoff-system-and-rag-audit.md) | Created this handoff system; audited re-ranking; added hybrid search (tsvector + RRF), eval not yet run |
 | 2026-11-19 | T6 | [sessions/2026-11-19-eval-script.md](sessions/2026-11-19-eval-script.md) | Answer-quality eval; accuracy 0.798 to 0.917 across 4 runs |
 | 2026-11-16 | T5 | [sessions/2026-11-16-malware-removal.md](sessions/2026-11-16-malware-removal.md) | Forged branch tip with malware payload reverted |
