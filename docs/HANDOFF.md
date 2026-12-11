@@ -6,6 +6,11 @@ write every detail** — full session log entry, every URL/credential-location/g
 touched, not a one-line summary. A new chat should be able to read this file alone
 and know exactly what state everything is in.
 
+> **Session tracking lives in `docs/handoff/`.** Read `docs/handoff/README.md` for
+> the track table (T1 to T6) and the per-session files. This file is stale for
+> Oct-Nov 2026 work (plan limits, Lemon Squeezy billing, malware revert, eval script);
+> those are in `docs/handoff/sessions/`. Update both at the end of a session.
+
 ## TL;DR
 
 **RagPilot is live in production, end to end, as of 2026-09-29.** Visit

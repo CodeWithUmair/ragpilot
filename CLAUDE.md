@@ -113,6 +113,7 @@ docs/                  the project memory — see below
 
 | File | Read it when |
 |---|---|
+| `docs/handoff/README.md` | Starting or ending a session: track table and one file per session (copy `TEMPLATE.md`) |
 | `docs/HANDOFF.md` | Starting a session — current status, deployment state, open items, next steps |
 | `docs/ARCHITECTURE.md` | Changing any flow: chat graph, retrieval, ingestion, auth, leads, CORS, data model |
 | `docs/API_CONTRACT.md` | Touching any endpoint or SSE event |
