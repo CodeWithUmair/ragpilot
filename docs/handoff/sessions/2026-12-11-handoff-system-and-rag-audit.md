@@ -62,4 +62,4 @@ knowledge graph vs vector DB, and whether RagPilot has its own re-ranker.
 - [ ] Attach the laptop folder and audit the other RAG apps if wanted.
 
 ## State left behind
-- Docs only. No code, env or process changes.
+- Code and migration 0005 added (see above). Nothing deployed. Production DB does not have the new column until `alembic upgrade head` runs there. `HYBRID_SEARCH` is off, so production behaviour is unchanged.
