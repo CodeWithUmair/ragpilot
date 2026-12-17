@@ -199,6 +199,71 @@ def test_error_probe_limited_to_first_400_chars():
     assert not looks_like_error_page("Acme Pricing", "The Pro plan costs 29 dollars per month.")
 
 
+# --- text outside p/li/td (markup seen on a real site, eval run 2026-12-17) ---
+
+LOOSE = """
+<html><head><title>Task Planner</title></head><body>
+<h1>Task Planner</h1><p>Turns a messy list of tasks into a simple weekly plan.</p>
+<div><div><div>Role</div><div>Lead Engineer</div></div><div><div>Duration</div><div>3 months</div></div></div>
+<figure><blockquote>They finished the whole project ahead of schedule.</blockquote>
+<figcaption><span>Jane Example</span><br/><span>CTO, Example Corp</span></figcaption></figure>
+<button>Book a call</button>
+</body></html>"""
+
+
+def test_text_in_plain_divs_and_quotes_is_indexed_once():
+    loose = [c.content for c in parse_html(LOOSE).chunks if c.section_type == "loose"]
+    joined = "\n".join(loose)
+    assert "Duration\n3 months" in joined
+    assert "ahead of schedule.\nJane Example" in joined  # the quote keeps its author
+    assert "Turns a messy list" not in joined  # already its own section chunk
+    assert "Book a call" not in joined
+    assert all(c.startswith("[Task Planner]\n") for c in loose)
+
+
+@pytest.mark.parametrize(
+    ("title", "label"),
+    [
+        ("Task Planner — Acme", "[Task Planner]"),
+        ("Degen Forest | Case Study | Decrypted Labs", "[Degen Forest | Case Study]"),
+        ("Full-Stack Developer", "[Full-Stack Developer]"),
+    ],
+)
+def test_label_drops_the_site_name_every_title_repeats(title, label):
+    chunks = parse_html(LOOSE.replace("<title>Task Planner<", f"<title>{title}<")).chunks
+    assert {c.content.split("\n")[0] for c in chunks if c.section_type == "loose"} == {label}
+
+
+def test_loose_text_splits_between_blocks_under_the_chunk_size():
+    blocks = "".join(f"<div><h3>Job {i}</h3><div>Company {i} {'x' * 150}</div></div>" for i in range(9))
+    loose = [c.content for c in parse_html(f"<body><p>{'An intro long enough to index.'}</p>{blocks}</body>").chunks
+             if c.section_type == "loose"]
+    assert len(loose) > 1
+    assert all(len(c) <= CHUNK_SIZE + len("[Untitled]\n") for c in loose)
+    for i in range(9):  # a heading is never cut off from its text
+        assert any(f"Job {i}\nCompany {i} " in c for c in loose)
+
+
+def _cards(*cards):
+    inner = "".join(f"<div><div><svg></svg></div><div><h2>{h}</h2><p>{p}</p></div></div>" for h, p in cards)
+    head = "<head><title>Contact Us | Acme</title></head>"
+    return f"<html>{head}<body><h1>How we work</h1><div>{inner}</div></body></html>"
+
+
+def test_sibling_cards_are_also_kept_together_in_order():
+    # decryptedlabs.io/contact-us: three separate chunks lost the order, so "What are the steps
+    # after I reach out?" was answered from another page's numbered list (eval a24, 2026-12-17).
+    steps = [("Consultation", "We understand your vision and goals."),
+             ("Proposal", "We share a proposal and refine it together."),
+             ("Kickoff", "We introduce your team and start smoothly.")]
+    groups = [c.content for c in parse_html(_cards(*steps)).chunks if c.section_type == "group"]
+    assert groups == ["[Contact Us]\nHow we work\n" + "\n".join(f"{i}. {h}: {p}" for i, (h, p) in enumerate(steps, 1))]
+    # two cards are not a list; long cards fall back to their headings
+    assert not [c for c in parse_html(_cards(*steps[:2])).chunks if c.section_type == "group"]
+    long = [c.content for c in parse_html(_cards(*[(h, p * 8) for h, p in steps])).chunks if c.section_type == "group"]
+    assert long == ["[Contact Us]\nHow we work\n1. Consultation\n2. Proposal\n3. Kickoff"]
+
+
 # --- dedupe / cleaning --------------------------------------------------------
 
 def test_content_hash_normalises():
