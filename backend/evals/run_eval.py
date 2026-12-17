@@ -34,7 +34,6 @@ from app.rag.providers import OpenAIChatModel, OpenAIEmbedder
 from app.rag.vector_store import PgVectorStore
 
 HERE = Path(__file__).parent
-NAMESPACE = "eval-decryptedlabs"
 VERDICT_SCORE = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
 # USD per 1M tokens (OpenAI list prices). ponytail: hardcoded, update if models/prices change.
 PRICES = {
@@ -99,16 +98,18 @@ class Meter:
                    for m, (i, o) in self.usage.items())
 
 
-async def ingest(site: str) -> None:
+async def ingest(site: str, namespace: str) -> None:
     from app.api.scrape import _index_stream
     from app.ingest import crawler
 
     sitemap, crawled = await crawler.discover(site, 50)
     urls = list(dict.fromkeys([*sitemap, *crawled]))[:50]
+    if not urls:  # a site that is down must not wipe the index we already have
+        raise SystemExit(f"no pages found on {site}; keeping the existing index")
     async with SessionLocal() as db:
-        await PgVectorStore(db).delete_namespace(NAMESPACE)
+        await PgVectorStore(db).delete_namespace(namespace)
         await db.commit()
-    async for event in _index_stream(None, site, NAMESPACE, ["all"], urls, 50):
+    async for event in _index_stream(None, site, namespace, ["all"], urls, 50):
         if event.startswith(("event: done", "event: error")):
             print(event.strip())
 
@@ -193,8 +194,11 @@ def summarize(results: list[dict], cost_usd: float) -> dict:
 
 
 async def run_eval(args: argparse.Namespace, data: dict) -> dict:
+    namespace = f"eval-{Path(args.dataset).stem}"
     if args.ingest:
-        await ingest(data["site"])
+        t0 = time.perf_counter()
+        await ingest(data["site"], namespace)
+        print(f"indexed in {time.perf_counter() - t0:.1f}s")
 
     s = get_settings()
     bot_client = AsyncOpenAI(api_key=s.openai_api_key, base_url=s.openai_base_url, timeout=60)
@@ -204,10 +208,10 @@ async def run_eval(args: argparse.Namespace, data: dict) -> dict:
     results = []
     async with SessionLocal() as db:
         store = PgVectorStore(db)
-        if not await store.count(NAMESPACE):
-            raise SystemExit(f"namespace {NAMESPACE} is empty: run with --ingest first")
+        if not await store.count(namespace):
+            raise SystemExit(f"namespace {namespace} is empty: run with --ingest first")
         deps = ChatDeps(llm=OpenAIChatModel(bot_client), embedder=OpenAIEmbedder(bot_client), store=store,
-                        namespace=NAMESPACE, business_name=data["business_name"])
+                        namespace=namespace, business_name=data["business_name"])
         for item in data["items"]:  # sequential on purpose: latency numbers stay honest
             out = await ask(deps, item)
             context = out.pop("context")
@@ -222,7 +226,7 @@ async def run_eval(args: argparse.Namespace, data: dict) -> dict:
     return {
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "config": {"chat_model": s.openai_chat_model, "embed_model": s.openai_embed_model,
-                   "judge_model": args.judge_model, "namespace": NAMESPACE, "dataset": Path(args.dataset).name,
+                   "judge_model": args.judge_model, "namespace": namespace, "dataset": Path(args.dataset).name,
                    "retrieval": {k: getattr(retrieval, k) for k in (
                        "RETRIEVAL_POOL", "CONTEXT_CHUNKS", "MIN_RAW_SCORE", "RELATIVE_SCORE_MARGIN",
                        "CONFIDENT_SCORE", "SOURCE_MIN_SCORE")}},

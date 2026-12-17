@@ -10,7 +10,7 @@ import re
 from dataclasses import dataclass
 from urllib.parse import urlparse
 
-from bs4 import BeautifulSoup
+from bs4 import BeautifulSoup, NavigableString, Tag
 
 from app.lib.text_clean import CHROME_SELECTORS, collapse_ws, is_boilerplate, normalize_for_dedup
 
@@ -130,6 +130,7 @@ def _sections(body) -> list[Chunk]:
 # "12+", "$3M+", "70%+", "2,000+", "4.8/5": the number half of a stat counter.
 _STAT_NUMBER = re.compile(r"^[$€£]?\s?\d[\d.,]*\s?[kmb]?%?\+?(/\d+)?$", re.I)
 _NON_TEXT = {"svg", "img", "picture", "script", "style", "noscript"}
+_SITE_SUFFIX = re.compile(r"\s+[|·•–—-]\s+[^|·•–—]{1,40}$")  # "Pricing | Acme" -> "Pricing"
 MAX_STAT_LABEL_CHARS = 60
 MAX_DEFINITION_CHARS = 200
 
@@ -169,6 +170,101 @@ def _key_facts(body) -> list[str]:
     return ["Key facts: " + "; ".join(items) for items in groups.values()]
 
 
+_HEADINGS = {"h1", "h2", "h3", "h4", "h5", "h6"}
+_SECTION_TAGS = {"p", "li", "td", "th"}
+_CONTROLS = {"button", "select", "option", "textarea"}
+
+
+def _loose_pieces(el) -> list[tuple[str, bool]]:
+    """(text, is_heading) for everything under `el` that _sections doesn't index."""
+    if isinstance(el, NavigableString):
+        # exact type: Comment/Doctype are NavigableString subclasses
+        text = collapse_ws(el) if type(el) is NavigableString else ""
+        return [(text, False)] if text else []
+    if not isinstance(el, Tag) or el.name in _NON_TEXT or el.name in _CONTROLS:
+        return []
+    if el.name in _HEADINGS:
+        text = collapse_ws(el.get_text(" "))
+        return [(text, True)] if text else []
+    if el.name in _SECTION_TAGS and len(collapse_ws(el.get_text(" "))) >= MIN_BLOCK_CHARS:
+        return []
+    return [piece for child in el.children for piece in _loose_pieces(child)]
+
+
+def _loose_text(body) -> list[str]:
+    """Visible text outside the tags _sections walks: plain <div>/<span>/<blockquote>.
+
+    Modern sites put facts there ("Duration" / "3 months", client quotes, job
+    titles), and the bot said "I don't have that information" about half the
+    misses on a site it was never tuned on (eval run 2026-12-17). Each chunk is the
+    largest container that fits CHUNK_SIZE, so a label stays with its value and a
+    quote with its author. Headings are kept as context, but only directly
+    before loose text: a heading on its own says nothing."""
+    out: list[str] = []
+
+    def render(pieces: list[tuple[str, bool]]) -> str:
+        if not pieces:
+            return ""
+        following = [*pieces[1:], ("", True)]
+        return "\n".join(t for (t, head), (_, next_head) in zip(pieces, following, strict=True)
+                         if not (head and next_head))
+
+    def flush(pieces: list[tuple[str, bool]]) -> None:
+        if sum(len(t) for t, head in pieces if not head) >= MIN_BLOCK_CHARS:
+            out.append(render(pieces))
+
+    def emit(el) -> None:
+        pending: list[tuple[str, bool]] = []
+        for child in getattr(el, "children", []):
+            pieces = _loose_pieces(child)
+            if not pieces:
+                continue
+            if len(render(pending + pieces)) <= CHUNK_SIZE:
+                pending += pieces
+                continue
+            # a trailing heading belongs to the block that follows it
+            heading = [pending.pop()] if pending and pending[-1][1] else []
+            flush(pending)
+            pending = []
+            if len(render(heading + pieces)) <= CHUNK_SIZE:
+                pending = heading + pieces
+            elif isinstance(child, Tag):
+                emit(child)
+            else:
+                out.extend(split_text(render(heading + pieces)))
+        flush(pending)
+
+    emit(body)
+    return out
+
+
+def _card_groups(body) -> list[str]:
+    """Rows of 3+ sibling cards (one heading each) as one ordered list.
+
+    _sections stores every card as its own chunk, so "steps" and "services" rows lose
+    their order and their siblings: "What are the steps after I reach out?" was answered
+    with another page's numbered list (eval a24, 2026-12-17)."""
+    out: list[str] = []
+    for el in body.find_all(True):
+        cards = [c for c in el.find_all(recursive=False) if c.name not in _NON_TEXT and c.get_text(strip=True)]
+        if len(cards) < 3 or any(c.name in _HEADINGS for c in cards):
+            continue
+        heads = [c.find_all(list(_HEADINGS)) for c in cards]
+        if any(len(h) != 1 for h in heads):
+            continue
+        names = [collapse_ws(h[0].get_text(" ")) for h in heads]
+        bodies = [" ".join(collapse_ws(p.get_text(" ")) for p in c.find_all("p")) for c in cards]
+        intro = el.find_previous(list(_HEADINGS))
+        top = [collapse_ws(intro.get_text(" "))] if intro else []
+        full = "\n".join(top + [f"{i}. {n}: {b}" if b else f"{i}. {n}"
+                                for i, (n, b) in enumerate(zip(names, bodies, strict=True), 1)])
+        short = "\n".join(top + [f"{i}. {n}" for i, n in enumerate(names, 1)])
+        text = full if len(full) <= CHUNK_SIZE else short
+        if len(text) <= CHUNK_SIZE:
+            out.append(text)
+    return out
+
+
 def parse_html(html: str) -> ParsedPage:
     soup = BeautifulSoup(html, "lxml")
     title = collapse_ws(soup.title.get_text()) if soup.title else ""
@@ -186,14 +282,20 @@ def parse_html(html: str) -> ParsedPage:
     sections = _sections(body)
     if sections:
         chunks = [Chunk(piece, s.section_type, s.heading_path) for s in sections for piece in split_text(s.content)]
+        loose = _loose_text(body)
     else:
         chunks = [Chunk(piece, "body", "") for piece in split_text(text)]
+        loose = []  # the whole page text is already in
     title = title or "Untitled"
     # "[Title]" puts the page's subject into the embedding ("Key facts: $3M+ raised" alone never
     # matched "How much did Degen Forest raise?"), while normalize_for_dedup strips bracketed
     # labels, so a stat strip shown on every page still hashes the same and is stored once.
-    label = f"[{title}]\n"
+    # The site name after the last separator is dropped: it is in every title, so "What does Acme
+    # charge?" matched every labelled chunk on "Acme" and the real answer fell out of context.
+    label = f"[{_SITE_SUFFIX.sub('', title)}]\n"
     chunks += [Chunk(label + fact, "facts", title) for fact in _key_facts(body)]
+    chunks += [Chunk(label + text, "loose", title) for text in loose]
+    chunks += [Chunk(label + text, "group", title) for text in _card_groups(body)]
     # Sites often state a fact only in the meta description ("We respond in under 5 minutes").
     if len(description) >= MIN_BLOCK_CHARS:
         chunks.append(Chunk(label + collapse_ws(description), "description", title))
