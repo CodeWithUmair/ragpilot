@@ -712,7 +712,7 @@ const PERSONALITY_OPTIONS: Array<{
     icon: Headphones,
     systemPrompt:
       "You are a warm and friendly customer support assistant. Keep replies concise: usually 1-2 short sentences. Be conversational, never robotic. Use only the provided context. If you don't know, say so honestly and offer to connect them to a human.",
-    sampleReply: "Hey! Thanks for reaching out, I'd be happy to help. Could you tell me a bit more about what you're seeing?",
+    sampleReply: "Happy to help! Here's a quick overview of what we do, based on our website. Is there something specific you're looking for?",
   },
   {
     key: 'sales',
@@ -721,7 +721,7 @@ const PERSONALITY_OPTIONS: Array<{
     icon: ShoppingBag,
     systemPrompt:
       "You are an enthusiastic sales assistant. Your job is to help visitors and gently capture leads. Keep replies short and conversational, never paragraphs. Ask one qualifying question at a time when relevant. Never be pushy. Use only the provided context.",
-    sampleReply: "Great question! To point you to the right plan, is this for a personal project or a team?",
+    sampleReply: "Great question! Here's what we offer, from our website. Is this for a personal project or for a team?",
   },
   {
     key: 'docs',
@@ -730,7 +730,7 @@ const PERSONALITY_OPTIONS: Array<{
     icon: BookOpen,
     systemPrompt:
       "You are a precise technical documentation assistant. Answer accurately, referencing specific section names when relevant. Use short paragraphs and code blocks when helpful. Say 'I don't know' if the context doesn't cover it. Never fabricate.",
-    sampleReply: "See the Getting Started section. Install with `npm i @example/lib`, then import the default export.",
+    sampleReply: "From the Overview page: a short summary of what the product does, with links to the sections that cover each part.",
   },
   {
     key: 'general',
@@ -739,7 +739,7 @@ const PERSONALITY_OPTIONS: Array<{
     icon: MessageCircle,
     systemPrompt:
       "You are a helpful assistant. Keep replies concise and on-point: short sentences, not paragraphs. Answer only from the provided context. Be honest when you don't know.",
-    sampleReply: "Sure, that's covered on our pricing page. The basic plan is free; paid plans start at $29/month.",
+    sampleReply: "Here's a short summary of what the company does, taken from its website.",
   },
 ];
 
@@ -1211,8 +1211,12 @@ function WidgetPreview({
           {welcomeMessage || 'Hi! How can I help?'}
         </div>
 
-        {/* Sample exchange so the user can sanity-check tone + bubble styling */}
-        <div className="flex justify-end pt-3">
+        {/* Sample exchange so the user can sanity-check tone + bubble styling. Its reply is
+            canned, so say so: an owner read the old "$29/month" sample as their bot inventing prices. */}
+        <p className={cn('pt-3 text-center text-[10px]', dark ? 'text-zinc-500' : 'text-zinc-400')}>
+          Sample conversation, not a real answer
+        </p>
+        <div className="flex justify-end">
           <div
             className="inline-block max-w-[85%] rounded-2xl rounded-br-sm px-3 py-2 text-white"
             style={{ background: primaryColor }}
