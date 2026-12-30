@@ -36,7 +36,7 @@ services:
       - key: REQUIRE_EMAIL_VERIFICATION
         value: "false"
       - key: OPENAI_CHAT_MODEL
-        value: gpt-4o-mini
+        value: gpt-6-luna
       - key: OPENAI_EMBED_MODEL
         value: text-embedding-3-small
       - key: OPENAI_EMBED_DIMENSIONS

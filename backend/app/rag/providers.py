@@ -29,6 +29,32 @@ class ChatModel(Protocol):
     async def complete(self, messages: list[Message], *, temperature: float, max_tokens: int) -> str: ...
 
 
+# OpenAI reasoning models (gpt-5*, gpt-6*, o-series) reject `max_tokens` and a
+# non-default `temperature` on Chat Completions; they take `max_completion_tokens`
+# and `reasoning_effort` instead. Other OpenAI-compatible providers (Groq, vLLM,
+# Ollama) still expect the classic pair, so only these names switch.
+_REASONING_PREFIXES = ("gpt-5", "gpt-6", "o1", "o3", "o4")
+
+
+def is_reasoning_model(model: str) -> bool:
+    return model.startswith(_REASONING_PREFIXES)
+
+
+def generation_params(model: str, *, temperature: float, max_tokens: int | None, effort: str) -> dict:
+    """Length/sampling kwargs for chat.completions.create that `model` accepts."""
+    if is_reasoning_model(model):
+        params: dict = {"reasoning_effort": effort}
+        if max_tokens is not None:
+            # Reasoning tokens count against this cap; effort "none" spends none,
+            # so short calls like the 60-token query rewrite still get an answer.
+            params["max_completion_tokens"] = max_tokens
+        return params
+    params = {"temperature": temperature}
+    if max_tokens is not None:
+        params["max_tokens"] = max_tokens
+    return params
+
+
 def _client() -> AsyncOpenAI:
     s = get_settings()
     return AsyncOpenAI(api_key=s.openai_api_key, base_url=s.openai_base_url, timeout=60)
@@ -63,12 +89,17 @@ class OpenAIEmbedder:
 
 class OpenAIChatModel:
     def __init__(self, client: AsyncOpenAI | None = None):
+        s = get_settings()
         self.client = client or _client()
-        self.model = get_settings().openai_chat_model
+        self.model = s.openai_chat_model
+        self.effort = s.openai_reasoning_effort
+
+    def _params(self, temperature: float, max_tokens: int) -> dict:
+        return generation_params(self.model, temperature=temperature, max_tokens=max_tokens, effort=self.effort)
 
     async def stream(self, messages: list[Message], *, temperature: float, max_tokens: int) -> AsyncIterator[str]:
         stream = await self.client.chat.completions.create(
-            model=self.model, messages=messages, stream=True, temperature=temperature, max_tokens=max_tokens
+            model=self.model, messages=messages, stream=True, **self._params(temperature, max_tokens)
         )
         async for chunk in stream:
             if chunk.choices and (delta := chunk.choices[0].delta.content):
@@ -76,6 +107,6 @@ class OpenAIChatModel:
 
     async def complete(self, messages: list[Message], *, temperature: float, max_tokens: int) -> str:
         res = await self.client.chat.completions.create(
-            model=self.model, messages=messages, temperature=temperature, max_tokens=max_tokens
+            model=self.model, messages=messages, **self._params(temperature, max_tokens)
         )
         return (res.choices[0].message.content or "").strip()
