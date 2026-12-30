@@ -89,9 +89,43 @@ _SEARCH = text(
 )
 
 
+# One HNSW index serves every tenant, and Postgres applies the namespace filter
+# AFTER the index scan. With pgvector's defaults the scan stops at ef_search (40)
+# nearest rows across ALL tenants, so whenever the planner picks the HNSW index a
+# small tenant whose rows aren't among those 40 gets zero matches. Iterative scans
+# (pgvector >= 0.8.0) keep scanning until LIMIT rows pass the filter;
+# strict_order keeps results exactly sorted, which the reranker expects.
+# ef_search must be >= the LIMIT (RETRIEVAL_POOL = 40) for full recall.
+HNSW_EF_SEARCH = 100
+_SCAN_SETTINGS = text(
+    "SELECT set_config('hnsw.iterative_scan', 'strict_order', true), "
+    "set_config('hnsw.ef_search', :ef_search, true)"
+)
+_PGVECTOR_VERSION = text("SELECT extversion FROM pg_extension WHERE extname = 'vector'")
+_iterative_scan_supported: bool | None = None  # checked once per process
+
+
+def _version_at_least(version: str, minimum: tuple[int, ...]) -> bool:
+    try:
+        return tuple(int(p) for p in version.split(".")[: len(minimum)]) >= minimum
+    except ValueError:
+        return False
+
+
 class PgVectorStore:
     def __init__(self, session: AsyncSession):
         self.session = session
+
+    async def _enable_iterative_scan(self) -> None:
+        # SET LOCAL lasts until the transaction ends, so it covers the search
+        # that follows. Older pgvector rejects the unknown setting, hence the
+        # one-time version check instead of failing every search.
+        global _iterative_scan_supported
+        if _iterative_scan_supported is None:
+            version = (await self.session.execute(_PGVECTOR_VERSION)).scalar_one_or_none()
+            _iterative_scan_supported = bool(version) and _version_at_least(version, (0, 8))
+        if _iterative_scan_supported:
+            await self.session.execute(_SCAN_SETTINGS, {"ef_search": str(HNSW_EF_SEARCH)})
 
     async def upsert(self, records: list[VectorRecord]) -> None:
         if not records:
@@ -116,6 +150,7 @@ class PgVectorStore:
         await self.session.commit()
 
     async def search(self, embedding: list[float], namespace: str, top_k: int) -> list[Match]:
+        await self._enable_iterative_scan()
         rows = await self.session.execute(
             _SEARCH, {"embedding": _literal(embedding), "namespace": namespace, "top_k": top_k}
         )

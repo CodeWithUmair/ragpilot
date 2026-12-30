@@ -30,7 +30,7 @@ from app.core.config import get_settings
 from app.db.session import SessionLocal
 from app.rag import retrieval
 from app.rag.graph import ChatDeps, chat_graph
-from app.rag.providers import OpenAIChatModel, OpenAIEmbedder
+from app.rag.providers import OpenAIChatModel, OpenAIEmbedder, generation_params
 from app.rag.vector_store import PgVectorStore
 
 HERE = Path(__file__).parent
@@ -38,6 +38,7 @@ VERDICT_SCORE = {"correct": 1.0, "partial": 0.5, "incorrect": 0.0}
 # USD per 1M tokens (OpenAI list prices). ponytail: hardcoded, update if models/prices change.
 PRICES = {
     "gpt-4o-mini": (0.15, 0.60),
+    "gpt-6-luna": (0.10, 0.50),
     "text-embedding-3-small": (0.02, 0.0),
 }
 
@@ -138,9 +139,10 @@ async def ask(deps: ChatDeps, item: dict) -> dict:
     }
 
 
-async def judge(client: AsyncOpenAI, model: str, item: dict, answer: str, context: str) -> dict:
+async def judge(client: AsyncOpenAI, model: str, item: dict, answer: str, context: str, effort: str = "low") -> dict:
     res = await client.chat.completions.create(
-        model=model, temperature=0, response_format={"type": "json_object"},
+        model=model, response_format={"type": "json_object"},
+        **generation_params(model, temperature=0, max_tokens=None, effort=effort),
         messages=[{"role": "system", "content": JUDGE_SYSTEM},
                   {"role": "user", "content": f"Question: {item['question']}\n\nEXPECTED: {item['expected']}"
                                               f"\n\nCONTEXT:\n{context or '(none)'}\n\nBOT: {answer}"}],
@@ -215,7 +217,7 @@ async def run_eval(args: argparse.Namespace, data: dict) -> dict:
         for item in data["items"]:  # sequential on purpose: latency numbers stay honest
             out = await ask(deps, item)
             context = out.pop("context")
-            grade = await judge(judge_client, args.judge_model, item, out["answer"], context)
+            grade = await judge(judge_client, args.judge_model, item, out["answer"], context, args.judge_effort)
             row = {"id": item["id"], "kind": item["kind"], "question": item["question"], **out, **grade,
                    "retrieval_hit": hit(item["sources"], out["context_sources"]),
                    "citation_hit": hit(item["sources"], out["cited_sources"])}
@@ -226,7 +228,9 @@ async def run_eval(args: argparse.Namespace, data: dict) -> dict:
     return {
         "at": datetime.now(UTC).isoformat(timespec="seconds"),
         "config": {"chat_model": s.openai_chat_model, "embed_model": s.openai_embed_model,
-                   "judge_model": args.judge_model, "namespace": namespace, "dataset": Path(args.dataset).name,
+                   "judge_model": args.judge_model, "judge_effort": args.judge_effort,
+                   "reasoning_effort": s.openai_reasoning_effort, "namespace": namespace,
+                   "dataset": Path(args.dataset).name,
                    "retrieval": {k: getattr(retrieval, k) for k in (
                        "RETRIEVAL_POOL", "CONTEXT_CHUNKS", "MIN_RAW_SCORE", "RELATIVE_SCORE_MARGIN",
                        "CONFIDENT_SCORE", "SOURCE_MIN_SCORE")}},
@@ -240,7 +244,11 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dataset", default=str(HERE / "decryptedlabs.json"))
     ap.add_argument("--ingest", action="store_true", help="crawl + re-index the site first")
-    ap.add_argument("--judge-model", default=os.getenv("EVAL_JUDGE_MODEL", "gpt-4.1"))
+    # gpt-4.1 (the judge for every run before Jan 2027) shuts down on 2027-01-14.
+    # Pass --judge-model gpt-4.1 until then to compare against older runs.
+    ap.add_argument("--judge-model", default=os.getenv("EVAL_JUDGE_MODEL", "gpt-6.1-terra"))
+    ap.add_argument("--judge-effort", default=os.getenv("EVAL_JUDGE_REASONING_EFFORT", "low"),
+                    help="reasoning effort, only sent when the judge is a reasoning model")
     args = ap.parse_args()
     data = json.loads(Path(args.dataset).read_text(encoding="utf-8"))
     run = asyncio.run(run_eval(args, data))

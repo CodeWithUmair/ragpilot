@@ -22,7 +22,7 @@ streamed answers; the bot captures leads and forwards them to the owner.
 | Layer | Tech |
 |---|---|
 | Backend | Python 3.12, FastAPI, SQLAlchemy 2.0 async + asyncpg, Alembic, Pydantic v2 / pydantic-settings, uv |
-| AI | LangGraph (chat agent), OpenAI SDK against any OpenAI-compatible API, `text-embedding-3-small` @ 1024 dims, `gpt-4o-mini` |
+| AI | LangGraph (chat agent), OpenAI SDK against any OpenAI-compatible API, `text-embedding-3-small` @ 1024 dims, `gpt-6-luna` (reasoning effort `none`) |
 | Vector DB | Postgres + pgvector (HNSW, cosine), behind a swappable `VectorStore` protocol |
 | Frontend | Next.js 16 (App Router), React 19, TanStack Query, Tailwind 4, shadcn/radix, pnpm, `better-auth/react` client |
 | Tests | pytest + pytest-asyncio (unit, graph-with-fakes, integration on real Postgres); Playwright e2e in frontend |

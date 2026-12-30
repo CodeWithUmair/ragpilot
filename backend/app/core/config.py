@@ -61,7 +61,11 @@ class Settings(BaseSettings):
     # Must match the vector(1024) column. text-embedding-3-* is truncated to
     # this size via the `dimensions` request parameter.
     openai_embed_dimensions: int = 1024
-    openai_chat_model: str = "gpt-4o-mini"
+    # gpt-4o-mini shuts down on 2027-01-14; gpt-6-luna is OpenAI's named replacement.
+    openai_chat_model: str = "gpt-6-luna"
+    # Only sent to reasoning models (see rag/providers.py). "none" keeps latency
+    # and token use close to a non-reasoning model for grounded support answers.
+    openai_reasoning_effort: str = "none"
 
     # ─── Email (first configured transport wins: Resend → Gmail → SMTP → log) ─
     resend_api_key: str | None = None
